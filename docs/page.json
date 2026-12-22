@@ -1,0 +1,132 @@
+{
+ "title": "Gospels in Lean",
+ "lead": "The 4 Gospels in Greek and in 2 public-domain English translations, pinned unchanged, with facts that Lean 4 proves about the date of Easter, the old tables of parallel passages and the generations of Matthew 1, and 42 cited readings side by side.",
+ "tradition": "Christianity",
+ "repo": "gospels-in-lean",
+ "books": [
+  {
+   "id": "matt",
+   "name": "Matthew"
+  },
+  {
+   "id": "mark",
+   "name": "Mark"
+  },
+  {
+   "id": "luke",
+   "name": "Luke"
+  },
+  {
+   "id": "john",
+   "name": "John"
+  }
+ ],
+ "schools": [
+  {
+   "id": "orthodox",
+   "name": "Orthodox"
+  },
+  {
+   "id": "catholic",
+   "name": "Catholic"
+  },
+  {
+   "id": "protestant",
+   "name": "Protestant"
+  }
+ ],
+ "proved": [
+  {
+   "claim": "The King James text has 3,779 verses in the 4 Gospels",
+   "theorem": "GospelsLean.canon_verses",
+   "file": "GospelsLean/generated/Texts.lean",
+   "headline": true
+  },
+  {
+   "claim": "The Greek text has the same chapters and verse numbers, with the 23 verses it leaves out named",
+   "theorem": "GospelsLean.textSblgnt_matches",
+   "file": "GospelsLean/generated/Texts.lean",
+   "headline": true
+  },
+  {
+   "claim": "The World English Bible has the same chapters and verse numbers, with the 1 verse it leaves out named",
+   "theorem": "GospelsLean.textWeb_matches",
+   "file": "GospelsLean/generated/Texts.lean",
+   "headline": true
+  },
+  {
+   "claim": "Every verse a reading cites exists, every reading's rules can be followed together, and all 3 traditions are present in each of the 7 topics",
+   "theorem": "GospelsLean.topics_ok",
+   "file": "GospelsLean/generated/Topics.lean",
+   "headline": true
+  },
+  {
+   "claim": "The repo holds 42 readings",
+   "theorem": "GospelsLean.reading_count",
+   "file": "GospelsLean/generated/Topics.lean",
+   "headline": true
+  }
+ ],
+ "notProved": [
+  {
+   "claim": "Which tradition reads the text rightly",
+   "why": "Readings are shown side by side, with no verdict"
+  },
+  {
+   "claim": "That a paraphrase matches its source",
+   "why": "Lean cannot read the source; each reading links to it and waits for a 2nd reader"
+  }
+ ],
+ "pages": [],
+ "texts": [
+  {
+   "id": "kjv",
+   "name": "King James Version (English)",
+   "language": "en",
+   "license": "Public domain in the United States; Crown letters patent apply in the United Kingdom",
+   "source": "https://api.getbible.net/v2/kjv.json"
+  },
+  {
+   "id": "sblgnt",
+   "name": "Greek, SBL Greek New Testament",
+   "language": "grc",
+   "license": "CC BY 4.0. Copyright 2010 Society of Biblical Literature and Logos Bible Software",
+   "source": "https://github.com/Faithlife/SBLGNT",
+   "absent": [
+    "matt 17:21",
+    "matt 18:11",
+    "matt 23:14",
+    "mark 7:16",
+    "mark 9:44",
+    "mark 9:46",
+    "mark 11:26",
+    "mark 15:28",
+    "luke 17:36",
+    "luke 23:17",
+    "john 5:4",
+    "john 7:53",
+    "john 8:1",
+    "john 8:2",
+    "john 8:3",
+    "john 8:4",
+    "john 8:5",
+    "john 8:6",
+    "john 8:7",
+    "john 8:8",
+    "john 8:9",
+    "john 8:10",
+    "john 8:11"
+   ]
+  },
+  {
+   "id": "web",
+   "name": "World English Bible (English)",
+   "language": "en",
+   "license": "Public domain",
+   "source": "https://api.getbible.net/v2/web.json",
+   "absent": [
+    "luke 17:36"
+   ]
+  }
+ ]
+}
