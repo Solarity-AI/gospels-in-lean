@@ -1,0 +1,115 @@
+{
+  "repo": "gospels-in-lean",
+  "title": "Gospels in Lean",
+  "lib": "GospelsLean",
+  "site": "https://solarity-ai.github.io/gospels-in-lean/",
+  "lead": "The 4 Gospels in Greek and in 2 public-domain English translations, pinned unchanged, with facts that Lean 4 proves about the date of Easter, the old tables of parallel passages and the generations of Matthew 1, and 42 cited readings side by side.",
+  "tradition": "Christianity",
+  "books": [
+    {
+      "id": "matt",
+      "name": "Matthew"
+    },
+    {
+      "id": "mark",
+      "name": "Mark"
+    },
+    {
+      "id": "luke",
+      "name": "Luke"
+    },
+    {
+      "id": "john",
+      "name": "John"
+    }
+  ],
+  "canon_text": "kjv",
+  "texts": [
+    {
+      "id": "kjv",
+      "name": "King James Version (English)",
+      "language": "en",
+      "license": "Public domain in the United States; Crown letters patent apply in the United Kingdom",
+      "source": "https://api.getbible.net/v2/kjv.json"
+    },
+    {
+      "id": "sblgnt",
+      "name": "Greek, SBL Greek New Testament",
+      "language": "grc",
+      "absent": [
+        "matt 17:21",
+        "matt 18:11",
+        "matt 23:14",
+        "mark 7:16",
+        "mark 9:44",
+        "mark 9:46",
+        "mark 11:26",
+        "mark 15:28",
+        "luke 17:36",
+        "luke 23:17",
+        "john 5:4",
+        "john 7:53",
+        "john 8:1",
+        "john 8:2",
+        "john 8:3",
+        "john 8:4",
+        "john 8:5",
+        "john 8:6",
+        "john 8:7",
+        "john 8:8",
+        "john 8:9",
+        "john 8:10",
+        "john 8:11"
+      ],
+      "license": "CC BY 4.0. Copyright 2010 Society of Biblical Literature and Logos Bible Software",
+      "source": "https://github.com/Faithlife/SBLGNT"
+    },
+    {
+      "id": "web",
+      "name": "World English Bible (English)",
+      "language": "en",
+      "absent": [
+        "luke 17:36"
+      ],
+      "license": "Public domain",
+      "source": "https://api.getbible.net/v2/web.json"
+    }
+  ],
+  "schools": [
+    {
+      "id": "orthodox",
+      "name": "Orthodox"
+    },
+    {
+      "id": "catholic",
+      "name": "Catholic"
+    },
+    {
+      "id": "protestant",
+      "name": "Protestant"
+    }
+  ],
+  "topics": [
+    "law",
+    "sabbath",
+    "divorce",
+    "wealth",
+    "enemies",
+    "kingdom",
+    "judgment"
+  ],
+  "scripture_names": [
+    "Gospel",
+    "Gospels",
+    "Bible",
+    "New Testament"
+  ],
+  "banned": [
+    "proves Christianity",
+    "disproves Christianity",
+    "the bible is wrong",
+    "contradiction in the gospels",
+    "contradictions in the gospels"
+  ],
+  "min_readings": 40
+}

@@ -1,0 +1,44 @@
+{
+ "proved": [
+  {
+   "claim": "The King James text has 3,779 verses in the 4 Gospels",
+   "theorem": "GospelsLean.canon_verses",
+   "file": "GospelsLean/generated/Texts.lean",
+   "headline": true
+  },
+  {
+   "claim": "The Greek text has the same chapters and verse numbers, with the 23 verses it leaves out named",
+   "theorem": "GospelsLean.textSblgnt_matches",
+   "file": "GospelsLean/generated/Texts.lean",
+   "headline": true
+  },
+  {
+   "claim": "The World English Bible has the same chapters and verse numbers, with the 1 verse it leaves out named",
+   "theorem": "GospelsLean.textWeb_matches",
+   "file": "GospelsLean/generated/Texts.lean",
+   "headline": true
+  },
+  {
+   "claim": "Every verse a reading cites exists, every reading's rules can be followed together, and all 3 traditions are present in each of the 7 topics",
+   "theorem": "GospelsLean.topics_ok",
+   "file": "GospelsLean/generated/Topics.lean",
+   "headline": true
+  },
+  {
+   "claim": "The repo holds 42 readings",
+   "theorem": "GospelsLean.reading_count",
+   "file": "GospelsLean/generated/Topics.lean",
+   "headline": true
+  }
+ ],
+ "not_proved": [
+  {
+   "claim": "Which tradition reads the text rightly",
+   "why": "Readings are shown side by side, with no verdict"
+  },
+  {
+   "claim": "That a paraphrase matches its source",
+   "why": "Lean cannot read the source; each reading links to it and waits for a 2nd reader"
+  }
+ ]
+}
