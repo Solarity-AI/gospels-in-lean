@@ -1,0 +1,12 @@
+name = "gospels-in-lean"
+defaultTargets = ["Scripture", "GospelsLean", "scripture"]
+
+[[lean_lib]]
+name = "Scripture"
+
+[[lean_lib]]
+name = "GospelsLean"
+
+[[lean_exe]]
+name = "scripture"
+root = "Main"
