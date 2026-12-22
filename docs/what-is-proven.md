@@ -9,6 +9,17 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 
 | Claim | Theorem | File |
 | --- | --- | --- |
+| Easter always falls on a Sunday from 22 March to 25 April: by the Western rule in the Gregorian calendar, by the Eastern rule in the Julian calendar, in every year | `easter_range` | [GospelsLean/Easter.lean](../GospelsLean/Easter.lean) |
+| The 10 tables of Eusebius name every section of the 4 Gospels (355, 233, 342 and 232) and no others, except Matthew 25 and John 17, which the pinned copy leaves out | `sections_covered` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) |
+| No section stands in 2 different tables, with 2 exceptions in the pinned copy: Matthew 24 and John 98 | `one_table_each` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) |
+| Matthew 1:2-16 names 41 people, and they make 3 groups of 14 in exactly 2 ways: David stands in 2 groups, or Jechoniah does | `three_times_fourteen` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) |
+| The Greek letters of Matthew 1:2-16 say "fathered" 39 times, and each son is the next father | `one_line` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) |
+| The names at the ends of the 3 groups are the ones the site shows, read from the letters | `named_places` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) |
+| The tables of Eusebius have 73, 111, 22, 25, 82, 47, 7, 13, 21 and 249 rows, 650 together | `row_counts` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) |
+| Every row names exactly the Gospels its table is for | `rows_fit_their_table` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) |
+| From 1900 to 2099 the Eastern Easter is on the same day as the Western one, or 1, 4 or 5 weeks later | `weeks_between` | [GospelsLean/Easter.lean](../GospelsLean/Easter.lean) |
+| Both ends of the Easter range are reached by the Western rule: 22 March in 1818 and 25 April in 2038 | `Scripture.Calendar.Western.ends_reached` | [Scripture/Calendar/Easter.lean](../Scripture/Calendar/Easter.lean) |
+| Both ends are reached by the Eastern rule: 22 March 1915 and 25 April 1983, Julian | `Scripture.Calendar.Eastern.ends_reached` | [Scripture/Calendar/Easter.lean](../Scripture/Calendar/Easter.lean) |
 | The King James text has 3,779 verses in the 4 Gospels | `canon_verses` | [GospelsLean/generated/Texts.lean](../GospelsLean/generated/Texts.lean) |
 | The Greek text has the same chapters and verse numbers, with the 23 verses it leaves out named | `textSblgnt_matches` | [GospelsLean/generated/Texts.lean](../GospelsLean/generated/Texts.lean) |
 | The World English Bible has the same chapters and verse numbers, with the 1 verse it leaves out named | `textWeb_matches` | [GospelsLean/generated/Texts.lean](../GospelsLean/generated/Texts.lean) |
@@ -20,7 +31,13 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 | Not proven | Why |
 | --- | --- |
 | Which tradition reads the text rightly | Readings are shown side by side, with no verdict |
+| Which of the 2 ways to count 3 times 14 Matthew meant | Lean finds both from the names; the text does not say |
+| That the line of names is history | Lean checks the names and the counting, not the past |
+| That the 2 Easter rules follow the moon in the sky | Both use calculated tables; the real full moon can differ by days |
+| That the pinned tables match every manuscript of Eusebius | Lean checks 1 public-domain copy. A 2nd copy differs in 2 places: it has Matthew 25 with Luke 46 where this one has Matthew 24, and 1 more row with John 17 |
+| That the 2 sections of a row tell the same story | That is the judgment of Eusebius; Lean checks that the tables are complete |
 | That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader |
+| Which verses belong to the oldest text | The Greek edition leaves out 23 verses that the 1611 English has; the site names them and takes no side |
 
 ## How to check it yourself
 

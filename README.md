@@ -4,7 +4,7 @@
 
 **Live site: https://solarity-ai.github.io/gospels-in-lean/**
 
-The 4 Gospels in Greek and in 2 English translations, pinned unchanged, beside 42 cited readings from Orthodox, Catholic and Protestant sources on 7 topics.
+The 4 Gospels in Greek and in 2 English translations, pinned unchanged, with facts that Lean 4 (a proof language in which a machine checks every step) proves about the date of Easter, the old tables of parallel passages and the generations of Matthew 1. Beside them, 42 cited readings from Orthodox, Catholic and Protestant sources on 7 topics.
 
 > ⚠ **Draft, not yet checked by scholars.** Readings are paraphrases of their sources, shown with no verdict.
 
@@ -16,23 +16,36 @@ git clone https://github.com/Solarity-AI/gospels-in-lean && cd gospels-in-lean &
 
 It builds the proofs and runs every check. `bash start.sh --serve` also shows the site at http://localhost:8000. You need git, Python 3.9 or newer, and Lean ([elan](https://github.com/leanprover/elan); `start.sh` prints the install line when it is missing).
 
+## The 3 headline proofs
+
+1. **Easter.** By both church rules Easter is a Sunday from 22 March to 25 April, in every year. The Western rule counts in the Gregorian calendar and the Eastern rule in the Julian one. [Easter.lean](GospelsLean/Easter.lean)
+
+2. **Parallel passages.** Eusebius of Caesarea cut the 4 Gospels into 1,162 sections and sorted them into 10 tables. Every section is in a table, and in 1 table only; the 2 gaps and 2 doubles of the pinned copy are named. [Eusebian.lean](GospelsLean/Eusebian.lean)
+
+3. **3 times 14.** Lean reads the names of Matthew 1:2-16 from the Greek letters: 41 people, each son the next father down to Joseph. They make the 3 groups of 14 of verse 17 in exactly 2 ways, with David in 2 groups or with Jechoniah. [Genealogy.lean](GospelsLean/Genealogy.lean)
+
 ## What is proven, and what is not
 
 <!-- claims:start -->
 | Claim | Theorem | File |
 | --- | --- | --- |
-| The King James text has 3,779 verses in the 4 Gospels | `canon_verses` | [GospelsLean/generated/Texts.lean](GospelsLean/generated/Texts.lean) |
-| The Greek text has the same chapters and verse numbers, with the 23 verses it leaves out named | `textSblgnt_matches` | [GospelsLean/generated/Texts.lean](GospelsLean/generated/Texts.lean) |
-| The World English Bible has the same chapters and verse numbers, with the 1 verse it leaves out named | `textWeb_matches` | [GospelsLean/generated/Texts.lean](GospelsLean/generated/Texts.lean) |
-| Every verse a reading cites exists, every reading's rules can be followed together, and all 3 traditions are present in each of the 7 topics | `topics_ok` | [GospelsLean/generated/Topics.lean](GospelsLean/generated/Topics.lean) |
-| The repo holds 42 readings | `reading_count` | [GospelsLean/generated/Topics.lean](GospelsLean/generated/Topics.lean) |
+| Easter always falls on a Sunday from 22 March to 25 April: by the Western rule in the Gregorian calendar, by the Eastern rule in the Julian calendar, in every year | `easter_range` | [GospelsLean/Easter.lean](GospelsLean/Easter.lean) |
+| The 10 tables of Eusebius name every section of the 4 Gospels (355, 233, 342 and 232) and no others, except Matthew 25 and John 17, which the pinned copy leaves out | `sections_covered` | [GospelsLean/Eusebian.lean](GospelsLean/Eusebian.lean) |
+| No section stands in 2 different tables, with 2 exceptions in the pinned copy: Matthew 24 and John 98 | `one_table_each` | [GospelsLean/Eusebian.lean](GospelsLean/Eusebian.lean) |
+| Matthew 1:2-16 names 41 people, and they make 3 groups of 14 in exactly 2 ways: David stands in 2 groups, or Jechoniah does | `three_times_fourteen` | [GospelsLean/Genealogy.lean](GospelsLean/Genealogy.lean) |
 
 | Not proven | Why |
 | --- | --- |
 | Which tradition reads the text rightly | Readings are shown side by side, with no verdict |
+| Which of the 2 ways to count 3 times 14 Matthew meant | Lean finds both from the names; the text does not say |
+| That the line of names is history | Lean checks the names and the counting, not the past |
+| That the 2 Easter rules follow the moon in the sky | Both use calculated tables; the real full moon can differ by days |
+| That the pinned tables match every manuscript of Eusebius | Lean checks 1 public-domain copy. A 2nd copy differs in 2 places: it has Matthew 25 with Luke 46 where this one has Matthew 24, and 1 more row with John 17 |
+| That the 2 sections of a row tell the same story | That is the judgment of Eusebius; Lean checks that the tables are complete |
 | That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader |
+| Which verses belong to the oldest text | The Greek edition leaves out 23 verses that the 1611 English has; the site names them and takes no side |
 
-All 5 claims with their proofs: [docs/what-is-proven.md](docs/what-is-proven.md).
+All 16 claims with their proofs: [docs/what-is-proven.md](docs/what-is-proven.md).
 <!-- claims:end -->
 
 ## The readings
