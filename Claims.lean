@@ -16,7 +16,7 @@ import GospelsLean
 #print axioms GospelsLean.weeks_between
 #print axioms Scripture.Calendar.Western.ends_reached
 #print axioms Scripture.Calendar.Eastern.ends_reached
-#print axioms GospelsLean.canon_verses
+#print axioms GospelsLean.textKjv_count
 #print axioms GospelsLean.textSblgnt_matches
 #print axioms GospelsLean.textWeb_matches
 #print axioms GospelsLean.topics_ok

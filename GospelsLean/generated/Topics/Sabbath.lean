@@ -14,9 +14,9 @@ def readings : List Reading := [
     claim := "The Catechism says Jesus always respected the holiness of the Sabbath and gave its law the interpretation that carries authority. Out of compassion he declared it a day for doing good and saving life, and a day that honours God.",
     rules := [], check := .open },
   { id := "catholic-aquinas-lords-day-by-the-church", verses := [⟨0, 12, 5⟩, ⟨0, 12, 11⟩], school := 1,
-    scholar := "Thomas Aquinas", work := "Summa Theologiae, tr. Fathers of the English Dominican Province, 2nd ed., 1920", locator := "II-II, q. 122, a. 4, reply to objection 4",
+    scholar := "Thomas Aquinas", work := "Summa Theologiae, tr. Fathers of the English Dominican Province, 2nd ed., 1920", locator := "II-II, q. 122, a. 4, replies to objections 3 and 4",
     url := "https://www.newadvent.org/summa/3122.htm",
-    claim := "Aquinas uses the cases Jesus names, priests at work in the temple and a sheep in a pit, to show that worship and urgent care do not break the Sabbath. He says the Lord's day replaced it through the Church's decision and Christian custom, not by force of the commandment, so its ban on work is less strict.",
+    claim := "Aquinas uses the cases Jesus names, priests at work in the temple and a sheep in a pit, to show that worship and urgent care do not break the Sabbath. He says the Lord's day replaced it through the Church's decision and Christian custom, not by force of the commandment. Its ban on work is less strict, he adds, because it is not a figure as the Sabbath was.",
     rules := [], check := .open },
   { id := "orthodox-chrysostom-always-keeping-feast", verses := [⟨0, 12, 8⟩, ⟨1, 2, 27⟩], school := 0,
     scholar := "John Chrysostom", work := "Homilies on Matthew, tr. George Prevost, rev. M.B. Riddle, NPNF 1st series vol. 10, 1888", locator := "Homily 39 on Matthew, sec. 3",
@@ -51,7 +51,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

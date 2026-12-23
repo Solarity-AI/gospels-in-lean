@@ -11,7 +11,7 @@ def readings : List Reading := [
   { id := "catholic-ccc-detachment-required", verses := [⟨2, 14, 33⟩, ⟨2, 21, 4⟩, ⟨1, 8, 35⟩], school := 1,
     scholar := "Catechism of the Catholic Church", work := "Catechism of the Catholic Church, English text on vatican.va", locator := "Part 3, Section 2, Ch. 2, Art. 10, no. 2544",
     url := "https://www.vatican.va/archive/ENG0015/__P8W.HTM",
-    claim := "The Catechism reads the call to renounce everything as a call to put Jesus before every person and possession. It treats inner detachment from riches as binding on everyone who would enter the kingdom.",
+    claim := "The Catechism reads the call to renounce everything as a call to put Jesus before every person and possession. It treats detachment from riches as binding on everyone who would enter the kingdom.",
     rules := [⟨"every disciple", "be detached from riches", .required, []⟩], check := .open },
   { id := "catholic-aquinas-counsel-of-perfection", verses := [⟨0, 19, 21⟩, ⟨1, 10, 21⟩], school := 1,
     scholar := "Thomas Aquinas", work := "Summa Theologiae, tr. Fathers of the English Dominican Province, 2nd ed., 1920", locator := "I-II, q. 107, a. 2, answer",
@@ -51,7 +51,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

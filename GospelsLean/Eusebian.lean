@@ -8,7 +8,8 @@ import GospelsLean.generated.Canons
   which sections tell the same story: table 1 for all 4 Gospels, tables 2 to 9 for 3 or 2 of them, and
   table 10 for what stands in 1 Gospel only.
 
-  Lean checks the tables as Kevin P. Edgecomb's public-domain copy gives them. It does not check a manuscript.
+  Lean checks the tables as Kevin P. Edgecomb's public-domain copy gives them, which follows the Nestle-Aland
+  edition. It does not check a manuscript. `data/SOURCES.md` says which exceptions are slips of that copy.
 -/
 namespace GospelsLean
 

@@ -3,7 +3,7 @@
   "title": "Gospels in Lean",
   "lib": "GospelsLean",
   "site": "https://solarity-ai.github.io/gospels-in-lean/",
-  "lead": "The 4 Gospels in Greek and in 2 public-domain English translations, pinned unchanged, with facts that Lean 4 proves about the date of Easter, the old tables of parallel passages and the generations of Matthew 1, and 42 cited readings side by side.",
+  "lead": "The 4 Gospels in Greek and in 2 English translations, pinned unchanged, with facts that Lean 4 proves about the date of Easter, the old tables of parallel passages and the generations of Matthew 1, and 42 cited readings side by side.",
   "tradition": "Christianity",
   "books": [
     {

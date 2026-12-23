@@ -1,6 +1,6 @@
 {
  "title": "Gospels in Lean",
- "lead": "The 4 Gospels in Greek and in 2 public-domain English translations, pinned unchanged, with facts that Lean 4 proves about the date of Easter, the old tables of parallel passages and the generations of Matthew 1, and 42 cited readings side by side.",
+ "lead": "The 4 Gospels in Greek and in 2 English translations, pinned unchanged, with facts that Lean 4 proves about the date of Easter, the old tables of parallel passages and the generations of Matthew 1, and 42 cited readings side by side.",
  "tradition": "Christianity",
  "repo": "gospels-in-lean",
  "books": [
@@ -43,35 +43,35 @@
    "headline": true
   },
   {
-   "claim": "The 10 tables of Eusebius name every section of the 4 Gospels (355, 233, 342 and 232) and no others, except Matthew 25 and John 17, which the pinned copy leaves out",
+   "claim": "In the pinned copy, the 10 tables of Eusebius name every section it counts in the 4 Gospels (355, 233, 342 and 232) except Matthew 25 and John 17, and no others",
    "theorem": "GospelsLean.sections_covered",
    "file": "GospelsLean/Eusebian.lean",
    "headline": true
   },
   {
-   "claim": "No section stands in 2 different tables, with 2 exceptions in the pinned copy: Matthew 24 and John 98",
+   "claim": "In the pinned copy, no section stands in 2 different tables, with 2 exceptions: Matthew 24 and John 98",
    "theorem": "GospelsLean.one_table_each",
    "file": "GospelsLean/Eusebian.lean",
    "headline": true
   },
   {
-   "claim": "Matthew 1:2-16 names 41 people, and they make 3 groups of 14 in exactly 2 ways: David stands in 2 groups, or Jechoniah does",
+   "claim": "The line from Abraham to Jesus in Matthew 1:2-16 has 41 people, and 3 groups of 14 neighbours that leave nobody out fit it in exactly 2 ways: David stands in 2 groups, or Jechoniah does",
    "theorem": "GospelsLean.three_times_fourteen",
    "file": "GospelsLean/Genealogy.lean",
    "headline": true
   },
   {
-   "claim": "The Greek letters of Matthew 1:2-16 say \"fathered\" 39 times, and each son is the next father",
+   "claim": "The Greek letters of Matthew 1:2-16 say \"fathered\" 39 times, and each time the 1st son named is the next father, down to Joseph",
    "theorem": "GospelsLean.one_line",
    "file": "GospelsLean/Genealogy.lean"
   },
   {
-   "claim": "The names at the ends of the 3 groups are the ones the site shows, read from the letters",
+   "claim": "Read from the letters, places 1, 14, 15, 27, 28, 40 and 41 of the line are Abraham, David, Solomon, Josiah, Jechoniah, Joseph and Jesus",
    "theorem": "GospelsLean.named_places",
    "file": "GospelsLean/Genealogy.lean"
   },
   {
-   "claim": "The tables of Eusebius have 73, 111, 22, 25, 82, 47, 7, 13, 21 and 249 rows, 650 together",
+   "claim": "The tables in the pinned copy have 73, 111, 22, 25, 82, 47, 7, 13, 21 and 249 rows, 650 together",
    "theorem": "GospelsLean.row_counts",
    "file": "GospelsLean/Eusebian.lean"
   },
@@ -97,7 +97,7 @@
   },
   {
    "claim": "The King James text has 3,779 verses in the 4 Gospels",
-   "theorem": "GospelsLean.canon_verses",
+   "theorem": "GospelsLean.textKjv_count",
    "file": "GospelsLean/generated/Texts.lean"
   },
   {
@@ -111,7 +111,7 @@
    "file": "GospelsLean/generated/Texts.lean"
   },
   {
-   "claim": "Every verse a reading cites exists, every reading's rules can be followed together, and all 3 traditions are present in each of the 7 topics",
+   "claim": "Every verse a reading cites exists, and all 3 traditions are present in each of the 7 topics",
    "theorem": "GospelsLean.topics_ok",
    "file": "GospelsLean/generated/Topics.lean"
   },
@@ -127,8 +127,8 @@
    "why": "Readings are shown side by side, with no verdict"
   },
   {
-   "claim": "Which of the 2 ways to count 3 times 14 Matthew meant",
-   "why": "Lean finds both from the names; the text does not say"
+   "claim": "Which way to count 3 times 14 Matthew meant",
+   "why": "Lean finds 2 ways from the line of names; the text does not say. Others count differently: Chrysostom, in Homily 4 on Matthew, takes the time of the exile as a generation"
   },
   {
    "claim": "That the line of names is history",
@@ -139,12 +139,16 @@
    "why": "Both use calculated tables; the real full moon can differ by days"
   },
   {
-   "claim": "That the pinned tables match every manuscript of Eusebius",
-   "why": "Lean checks 1 public-domain copy. A 2nd copy differs in 2 places: it has Matthew 25 with Luke 46 where this one has Matthew 24, and 1 more row with John 17"
+   "claim": "That every church kept Easter on the dates of these 2 rules",
+   "why": "Lean checks the rules, not the history. Protestant states in Germany, for example, kept Easter 1 week before the Western date in 1724 and 1744"
   },
   {
-   "claim": "That the 2 sections of a row tell the same story",
-   "why": "That is the judgment of Eusebius; Lean checks that the tables are complete"
+   "claim": "That the pinned tables match every manuscript of Eusebius",
+   "why": "Lean checks 1 public-domain copy, made from the Nestle-Aland edition, which its compiler calls a later revision of the system of Eusebius. His newer copy differs in 2 places: it has Matthew 25 with Luke 46 where this one has Matthew 24, and 1 more row with John 17. John 98 stands in 2 tables in both"
+  },
+  {
+   "claim": "That the sections of a row tell the same story",
+   "why": "That is the judgment of Eusebius; Lean checks the section numbers, not the stories"
   },
   {
    "claim": "That a paraphrase matches its source",

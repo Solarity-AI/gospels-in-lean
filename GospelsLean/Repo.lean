@@ -13,7 +13,7 @@ open Scripture Scripture.Calendar
 def easterTable : Table where
   id := "easter"
   title := "Easter by the 2 rules"
-  note := "Both dates are written in the Gregorian calendar. The range from 22 March to 25 April is proven for every year, not only for the ones listed."
+  note := "Both dates are written in the Gregorian calendar. The range from 22 March to 25 April is proven for every year, not only for the ones listed. For the Eastern date it counts in the Julian calendar: in the years listed that is 4 April to 8 May."
   columns := ["Year", "Western Easter", "Eastern Easter", "Weeks between"]
   rows := (List.range' 2026 15).map fun y =>
     [toString y, isoDate (Western.easter y), isoDate (Eastern.easter y), if weeksApart y = 0 then "0 (same day)" else toString (weeksApart y)]
@@ -35,8 +35,8 @@ def canonTable : Table where
 
 def peopleTable : Table where
   id := "generations"
-  title := "The 41 people of Matthew 1:2-16 in 3 groups of 14"
-  note := "Matthew 1:17 counts 3 times 14 generations. 41 names make 3 groups of 14 only when 1 person stands in 2 groups. Lean finds 2 ways, and does not say which one Matthew meant."
+  title := "The line of 41 people in Matthew 1:2-16, in 3 groups of 14"
+  note := "Matthew 1:17 counts 3 times 14 generations. The line has 41 people, so 3 groups of 14 leave nobody out only when 1 person stands in 2 groups. Lean finds 2 ways, and does not say which one Matthew meant. Zerah, Tamar, Rahab, Ruth, Uriah and Mary are named beside the line. The pinned Greek writes Asaph and Amos for Asa and Amon."
   columns := ["Place", "Greek (accents removed)", "English", "Group when David stands in 2", "Group when Jechoniah stands in 2"]
   rows := (List.range 41).map fun i =>
     [toString (i + 1), Codes.toText (people.getD i []), english.getD i "", groupsOf 13 27 i, groupsOf 14 27 i]
