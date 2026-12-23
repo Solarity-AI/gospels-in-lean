@@ -7,8 +7,10 @@ import GospelsLean.generated.Matthew1
   The generations of Matthew 1:2-16, read by Lean from the letters of the pinned Greek text.
 
   Verse 17 counts 14 generations from Abraham to David, 14 from David to the exile to Babylon, and 14 from the
-  exile to Christ. The verses before it name 41 people, so 1 person stands in 2 of the 3 groups. Lean finds every
-  way to do that. It does not say which way Matthew meant.
+  exile to Christ. The line in the verses before it has 41 people, so 1 person stands in 2 of the 3 groups. Lean
+  finds every way to do that. It does not say which way Matthew meant.
+
+  The verses also name 6 people beside the line, who are not counted here: Zerah, Tamar, Rahab, Ruth, Uriah and Mary.
 -/
 namespace GospelsLean
 open Scripture
@@ -36,7 +38,8 @@ def the : Word := [964, 959, 957]
 /-- What the 4 words above are, in letters. -/
 theorem the_words : [fathered, wasBorn, and', the].map Codes.toText = ["εγεννησεν", "εγεννηθη", "δε", "τον"] := by decide +kernel
 
-/-- Every "A fathered B" of the words, as the pair (A, B): A stands before the verb (and before a "δε"), B after "τον". -/
+/-- Every "A fathered B" of the words, as the pair (A, B): A stands before the verb (and before a "δε"), B after "τον".
+    Of 2 sons ("Perez and Zerah") B is the 1st. -/
 def pairs : List Word → List (Word × Word)
   | a :: b :: v :: t :: c :: rest =>
     if v == fathered && t == the then ((if b == and' then a else b), c) :: pairs (b :: v :: t :: c :: rest)
@@ -52,10 +55,11 @@ def sameName (a b : Word) : Bool := a == b || a.dropLast == b || a == b.dropLast
 /-- "of whom was born Jesus": the word after the verb of verse 16. -/
 def born : List Word := matthew1.flatMap fun v => ((words v).dropWhile (· != wasBorn)).tail.take 1
 
-/-- The people named, in order: every father, the last son, and the one who "was born". -/
+/-- The people of the line, in order: every father, the last son, and the one who "was born". -/
 def people : List Word := begettings.map (·.1) ++ (begettings.getLast?.map (·.2)).toList ++ born
 
-/-- **39 times "fathered", and each son is the next father**, so the 41 people are 1 line from Abraham to Joseph. -/
+/-- **39 times "fathered", and each time the 1st son named is the next father**, down to Joseph. With Jesus the line
+    has 41 people. -/
 theorem one_line :
     begettings.length = 39 ∧
     (begettings.zip begettings.tail).all (fun p => sameName p.1.2 p.2.1) = true ∧
@@ -66,16 +70,32 @@ theorem named_places :
     ([0, 13, 14, 26, 27, 39, 40].map fun i => Codes.toText (people.getD i [])) =
       ["Αβρααμ", "Δαυιδ", "Σολομων", "Ιωσιας", "Ιεχονιας", "Ιωσηφ", "Ιησους"] := by decide +kernel
 
-/-- 3 groups of 14 names in order that leave nobody out: the 1st starts at place 0, the 2nd at `a`, the 3rd at `b`.
-    A group starts right after the one before it, or on that group's last name. -/
-def Grouping (a b : Nat) : Prop := (a = 13 ∨ a = 14) ∧ (b = a + 13 ∨ b = a + 14) ∧ b + 14 = people.length
+/-- 3 groups of 14 neighbours in the line, in order: the 1st starts at place 0, the 2nd at `a`, the 3rd at `b`.
+    They stay inside the line and leave nobody out. Nothing else is asked. -/
+def Grouping (a b : Nat) : Prop :=
+  a ≤ b ∧ b + 14 ≤ people.length ∧ ∀ i < people.length, i < 14 ∨ (a ≤ i ∧ i < a + 14) ∨ (b ≤ i ∧ i < b + 14)
 
-/-- **The 41 people make 3 groups of 14 in exactly 2 ways**: 1 person stands in 2 groups, and that is
-    either David (place 13) or Jechoniah (place 27). -/
-theorem three_times_fourteen (a b : Nat) : Grouping a b ↔ (a = 13 ∧ b = 27) ∨ (a = 14 ∧ b = 27) := by
+/-- The 2nd group starts at place 13 or 14 and the 3rd at place 27, counted from 0. -/
+theorem groupings (a b : Nat) : Grouping a b ↔ (a = 13 ∧ b = 27) ∨ (a = 14 ∧ b = 27) := by
   unfold Grouping
   rw [one_line.2.2]
-  omega
+  constructor
+  · intro ⟨_, inside, all⟩
+    have := all 14 (by omega)
+    have := all 26 (by omega)
+    have := all 40 (by omega)
+    omega
+  · intro h
+    exact ⟨by omega, by omega, fun i _ => by omega⟩
+
+/-- **3 groups of 14 neighbours that leave nobody out fit the line of 41 in exactly 2 ways.** 1 person stands in
+    2 groups: with the 2nd group from place 13 on it is David, with the 2nd group from place 14 on it is Jechoniah,
+    who stands at place 27. -/
+theorem three_times_fourteen :
+    people.length = 41 ∧
+    (∀ a b, Grouping a b ↔ (a = 13 ∧ b = 27) ∨ (a = 14 ∧ b = 27)) ∧
+    ([13, 27].map fun i => Codes.toText (people.getD i [])) = ["Δαυιδ", "Ιεχονιας"] :=
+  ⟨one_line.2.2, groupings, by decide +kernel⟩
 
 /-- The names as the World English Bible writes them. -/
 def english : List String :=

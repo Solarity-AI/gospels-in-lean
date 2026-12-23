@@ -10,20 +10,20 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 | Claim | Theorem | File | State |
 | --- | --- | --- | --- |
 | Easter always falls on a Sunday from 22 March to 25 April: by the Western rule in the Gregorian calendar, by the Eastern rule in the Julian calendar, in every year | `easter_range` | [GospelsLean/Easter.lean](../GospelsLean/Easter.lean) | proven |
-| The 10 tables of Eusebius name every section of the 4 Gospels (355, 233, 342 and 232) and no others, except Matthew 25 and John 17, which the pinned copy leaves out | `sections_covered` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) | proven |
-| No section stands in 2 different tables, with 2 exceptions in the pinned copy: Matthew 24 and John 98 | `one_table_each` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) | proven |
-| Matthew 1:2-16 names 41 people, and they make 3 groups of 14 in exactly 2 ways: David stands in 2 groups, or Jechoniah does | `three_times_fourteen` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) | proven |
-| The Greek letters of Matthew 1:2-16 say "fathered" 39 times, and each son is the next father | `one_line` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) | proven |
-| The names at the ends of the 3 groups are the ones the site shows, read from the letters | `named_places` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) | proven |
-| The tables of Eusebius have 73, 111, 22, 25, 82, 47, 7, 13, 21 and 249 rows, 650 together | `row_counts` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) | proven |
+| In the pinned copy, the 10 tables of Eusebius name every section it counts in the 4 Gospels (355, 233, 342 and 232) except Matthew 25 and John 17, and no others | `sections_covered` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) | proven |
+| In the pinned copy, no section stands in 2 different tables, with 2 exceptions: Matthew 24 and John 98 | `one_table_each` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) | proven |
+| The line from Abraham to Jesus in Matthew 1:2-16 has 41 people, and 3 groups of 14 neighbours that leave nobody out fit it in exactly 2 ways: David stands in 2 groups, or Jechoniah does | `three_times_fourteen` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) | proven |
+| The Greek letters of Matthew 1:2-16 say "fathered" 39 times, and each time the 1st son named is the next father, down to Joseph | `one_line` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) | proven |
+| Read from the letters, places 1, 14, 15, 27, 28, 40 and 41 of the line are Abraham, David, Solomon, Josiah, Jechoniah, Joseph and Jesus | `named_places` | [GospelsLean/Genealogy.lean](../GospelsLean/Genealogy.lean) | proven |
+| The tables in the pinned copy have 73, 111, 22, 25, 82, 47, 7, 13, 21 and 249 rows, 650 together | `row_counts` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) | proven |
 | Every row names exactly the Gospels its table is for | `rows_fit_their_table` | [GospelsLean/Eusebian.lean](../GospelsLean/Eusebian.lean) | proven |
 | From 1900 to 2099 the Eastern Easter is on the same day as the Western one, or 1, 4 or 5 weeks later | `weeks_between` | [GospelsLean/Easter.lean](../GospelsLean/Easter.lean) | proven |
 | Both ends of the Easter range are reached by the Western rule: 22 March in 1818 and 25 April in 2038 | `Scripture.Calendar.Western.ends_reached` | [Scripture/Calendar/Easter.lean](../Scripture/Calendar/Easter.lean) | proven |
 | Both ends are reached by the Eastern rule: 22 March 1915 and 25 April 1983, Julian | `Scripture.Calendar.Eastern.ends_reached` | [Scripture/Calendar/Easter.lean](../Scripture/Calendar/Easter.lean) | proven |
-| The King James text has 3,779 verses in the 4 Gospels | `canon_verses` | [GospelsLean/generated/Texts.lean](../GospelsLean/generated/Texts.lean) | proven |
+| The King James text has 3,779 verses in the 4 Gospels | `textKjv_count` | [GospelsLean/generated/Texts.lean](../GospelsLean/generated/Texts.lean) | proven |
 | The Greek text has the same chapters and verse numbers, with the 23 verses it leaves out named | `textSblgnt_matches` | [GospelsLean/generated/Texts.lean](../GospelsLean/generated/Texts.lean) | proven |
 | The World English Bible has the same chapters and verse numbers, with the 1 verse it leaves out named | `textWeb_matches` | [GospelsLean/generated/Texts.lean](../GospelsLean/generated/Texts.lean) | proven |
-| Every verse a reading cites exists, every reading's rules can be followed together, and all 3 traditions are present in each of the 7 topics | `topics_ok` | [GospelsLean/generated/Topics.lean](../GospelsLean/generated/Topics.lean) | proven |
+| Every verse a reading cites exists, and all 3 traditions are present in each of the 7 topics | `topics_ok` | [GospelsLean/generated/Topics.lean](../GospelsLean/generated/Topics.lean) | proven |
 | The repo holds 42 readings | `reading_count` | [GospelsLean/generated/Topics.lean](../GospelsLean/generated/Topics.lean) | proven |
 
 ## Not proven yet
@@ -31,14 +31,15 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 | Claim | Why | State |
 | --- | --- | --- |
 | Which tradition reads the text rightly | Readings are shown side by side, with no verdict | not proven |
-| Which of the 2 ways to count 3 times 14 Matthew meant | Lean finds both from the names; the text does not say | not proven |
+| Which way to count 3 times 14 Matthew meant | Lean finds 2 ways from the line of names; the text does not say. Others count differently: Chrysostom, in Homily 4 on Matthew, takes the time of the exile as a generation | not proven |
 | That the line of names is history | Lean checks the names and the counting, not the past | not proven |
 | That the 2 Easter rules follow the moon in the sky | Both use calculated tables; the real full moon can differ by days | not proven |
-| That the pinned tables match every manuscript of Eusebius | Lean checks 1 public-domain copy. A 2nd copy differs in 2 places: it has Matthew 25 with Luke 46 where this one has Matthew 24, and 1 more row with John 17 | not proven |
-| That the 2 sections of a row tell the same story | That is the judgment of Eusebius; Lean checks that the tables are complete | not proven |
+| That every church kept Easter on the dates of these 2 rules | Lean checks the rules, not the history. Protestant states in Germany, for example, kept Easter 1 week before the Western date in 1724 and 1744 | not proven |
+| That the pinned tables match every manuscript of Eusebius | Lean checks 1 public-domain copy, made from the Nestle-Aland edition, which its compiler calls a later revision of the system of Eusebius. His newer copy differs in 2 places: it has Matthew 25 with Luke 46 where this one has Matthew 24, and 1 more row with John 17. John 98 stands in 2 tables in both | not proven |
+| That the sections of a row tell the same story | That is the judgment of Eusebius; Lean checks the section numbers, not the stories | not proven |
 | That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader | not proven |
 | Which verses belong to the oldest text | The Greek edition leaves out 23 verses that the 1611 English has; the site names them and takes no side | not proven |
 
 ## How to check it yourself
 
-`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then prints which axioms the claims rest on: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, and `sorry`, `axiom` and `native_decide` fail the build.
+`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then reads the axioms behind every claim: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, and a `sorry`, `axiom` or `native_decide` fails the check.

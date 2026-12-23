@@ -42,7 +42,7 @@ def readings : List Reading := [
 def tensions : List Tension := [
   ⟨"divorce-remarriage-after-adultery", 1, 5, "Apparent tension: after a separation for adultery, Augustine has the husband stay single or reconcile, while the Westminster Confession lets the innocent party marry again.", [], .open⟩,
   ⟨"divorce-can-the-bond-end", 0, 3, "Apparent tension: the Catechism holds that a consummated marriage of baptized spouses ends only with death, while the Russian Orthodox document provides for a church divorce and a second marriage.", [], .open⟩,
-  ⟨"divorce-grounds", 4, 5, "Apparent tension: Calvin's comment keeps to fornication as the ground Christ names, while the Westminster Confession also counts wilful desertion that cannot be remedied.", [], .open⟩]
+  ⟨"divorce-grounds", 4, 5, "Apparent tension: Calvin's comment keeps to fornication as the ground Christ names. It says that a believer whom an unbelieving spouse rejects is not bound, but does not call that a ground of divorce. The Westminster Confession also counts wilful desertion that cannot be remedied.", [], .open⟩]
 
 def topic : Topic where
   id := "divorce"
@@ -52,7 +52,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 
